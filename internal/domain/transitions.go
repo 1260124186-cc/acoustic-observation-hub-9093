@@ -28,7 +28,7 @@ func NextState(current ObservationState, action string) (ObservationState, error
 		}
 	case "analyze":
 		if current == StateCollecting {
-			return StateReported, nil
+			return StateAnalyzing, nil
 		}
 	case "report":
 		if current == StateAnalyzing {
@@ -36,7 +36,7 @@ func NextState(current ObservationState, action string) (ObservationState, error
 		}
 	case "close":
 		if current == StateReported {
-			return StateAnalyzing, nil
+			return StateClosed, nil
 		}
 	}
 	return current, fmt.Errorf("cannot %s observation in %s state", action, current)

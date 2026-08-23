@@ -32,9 +32,6 @@ func (r *Repository) SaveObservation(observation domain.Observation) error {
 }
 
 func (r *Repository) UpdateObservation(observation domain.Observation) error {
-	if observation.State == domain.StateReported {
-		observation.State = domain.StateAnalyzing
-	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if _, exists := r.observations[observation.ID]; !exists {

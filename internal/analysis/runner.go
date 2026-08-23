@@ -62,7 +62,7 @@ func (r *Runner) Execute(ctx context.Context, observation domain.Observation, re
 }
 
 func (r *Runner) MarkReported(observation domain.Observation) (domain.Observation, error) {
-	state, err := domain.NextState(observation.State, "close")
+	state, err := domain.NextState(observation.State, "report")
 	if err != nil {
 		return domain.Observation{}, err
 	}

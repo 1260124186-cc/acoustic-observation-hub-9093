@@ -69,8 +69,8 @@ func (s *Service) Analyze(observationID string) (domain.FieldReport, domain.Obse
 	if err != nil {
 		return domain.FieldReport{}, domain.Observation{}, err
 	}
-	if updated.State != domain.StateAnalyzing {
-		return domain.FieldReport{}, domain.Observation{}, errors.New("analysis did not settle in analyzing state")
+	if updated.State != domain.StateReported {
+		return domain.FieldReport{}, domain.Observation{}, errors.New("analysis did not settle in reported state")
 	}
 	return fieldReport, updated, nil
 }
