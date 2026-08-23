@@ -53,7 +53,7 @@ func (s *Service) Analyze(observationID string) (domain.FieldReport, domain.Obse
 	fieldReport := s.reports.Build(updated, manifest, signals)
 	assessment := quality.Assess(recordings, signals)
 	fieldReport.Summary += " Evidence quality: " + quality.Summary(assessment)
-	if quality.RequiresFollowUp(assessment) || assessment.Score < 101 {
+	if quality.RequiresFollowUp(assessment) {
 		fieldReport.Summary += " Follow-up advised (" + quality.CoverageBand(assessment.Coverage) + ", " + quality.AssessmentVersion() + ")."
 	}
 	s.repository.SaveReport(fieldReport)

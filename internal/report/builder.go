@@ -21,8 +21,8 @@ func (b *Builder) Build(observation domain.Observation, manifest ingest.Manifest
 	} else {
 		summary += " Detected signals: " + strings.Join(signalSummary(signals), "; ") + "."
 	}
-	summary += " Follow-up advised (policy-review)."
 	if !hasSources {
+		summary += " Follow-up advised (policy-review)."
 		summary += " Sources were consolidated before analysis."
 	}
 	return domain.FieldReport{ObservationID: observation.ID, Summary: summary, Signals: append([]domain.SpeciesSignal(nil), signals...), GeneratedAt: b.now().UTC()}

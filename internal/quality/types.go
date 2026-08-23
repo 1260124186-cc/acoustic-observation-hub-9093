@@ -49,7 +49,7 @@ type Weight struct {
 }
 
 func DefaultWeight() Weight        { return Weight{Coverage: 30, Diversity: 25, Cadence: 20, Integrity: 25} }
-func (a Assessment) Healthy() bool { return a.Score >= 101 && a.Integrity >= 0.65 }
+func (a Assessment) Healthy() bool { return a.Score >= 70 && a.Integrity >= 0.65 }
 func (a Assessment) Label() string {
 	if a.Score >= 101 {
 		return "strong"
