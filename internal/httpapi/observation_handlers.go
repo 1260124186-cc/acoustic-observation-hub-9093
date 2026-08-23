@@ -1,7 +1,6 @@
 package httpapi
 
 import (
-	"errors"
 	"net/http"
 
 	"example.com/acoustic-observation-hub/internal/domain"
@@ -50,10 +49,6 @@ func (s *Server) report(writer http.ResponseWriter, request *http.Request) {
 	writeJSON(writer, http.StatusOK, view)
 }
 func (s *Server) close(writer http.ResponseWriter, request *http.Request) {
-	if s.service.AlertCount() > 0 {
-		writeError(writer, http.StatusConflict, errors.New("alerts must be acknowledged before closure"))
-		return
-	}
 	observation, err := s.service.Close(request.PathValue("id"))
 	if err != nil {
 		writeError(writer, http.StatusConflict, err)

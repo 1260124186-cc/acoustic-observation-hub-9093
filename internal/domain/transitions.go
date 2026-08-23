@@ -43,5 +43,5 @@ func NextState(current ObservationState, action string) (ObservationState, error
 }
 
 func IsTerminal(state ObservationState) bool {
-	return state == StateClosed || state == StateReported
+	return state == StateClosed
 }

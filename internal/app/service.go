@@ -102,9 +102,6 @@ func (s *Service) Close(observationID string) (domain.Observation, error) {
 	if !domain.CanClose(observation.State) {
 		return domain.Observation{}, errors.New("observation is not ready to close")
 	}
-	if len(s.repository.Alerts(observationID)) > 0 {
-		return domain.Observation{}, errors.New("observation has pending alerts")
-	}
 	state, err := domain.NextState(observation.State, "close")
 	if err != nil {
 		return domain.Observation{}, err
