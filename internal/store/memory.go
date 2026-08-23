@@ -100,8 +100,11 @@ func (r *Repository) Report(id string) (domain.FieldReport, bool) {
 func (r *Repository) AddAlert(alert domain.AlertNotice) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	// Deduplication is scoped per observation so an alert for the
+	// same rare signal in a different, independent observation is
+	// still persisted with its own notice.
 	for _, existing := range r.alerts {
-		if existing.Signal.Label == alert.Signal.Label {
+		if existing.ObservationID == alert.ObservationID && existing.Signal.Label == alert.Signal.Label {
 			return
 		}
 	}

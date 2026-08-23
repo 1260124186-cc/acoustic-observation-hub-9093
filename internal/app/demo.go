@@ -35,7 +35,11 @@ func (s *Service) DemoReport() (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return map[string]any{"demo_label": DemoLabel(observation), "observation": observation, "report": fieldReport, "species_summary": view.SpeciesSummary, "alert_count": s.AlertCount()}, nil
+	// Alerts are scoped per observation: report this observation's
+	// own notices and count rather than the global alert total,
+	// so an independent observation's prior activity cannot
+	// suppress this report's rare-signal notice.
+	return map[string]any{"demo_label": DemoLabel(observation), "observation": observation, "report": fieldReport, "species_summary": view.SpeciesSummary, "alerts": view.Alerts, "alert_count": len(view.Alerts)}, nil
 }
 func DemoLabel(observation domain.Observation) string {
 	return fmt.Sprintf("%s:%s", observation.ID, observation.State)

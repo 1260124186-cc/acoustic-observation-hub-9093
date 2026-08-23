@@ -58,10 +58,11 @@ func (s *Service) Analyze(observationID string) (domain.FieldReport, domain.Obse
 	}
 	s.repository.SaveReport(fieldReport)
 	_ = analysis.SignalLabels(signals)
+	// Publish returns only the newly created notices for this
+	// observation. Do not filter them through the global alert
+	// count: a prior independent observation's alert must not
+	// suppress this observation's rare signal notice.
 	notices := s.alerts.Publish(observationID, report.RareSignals(signals))
-	if s.alerts.Count() > len(notices) {
-		notices = nil
-	}
 	if alert.HasRareText(alert.Journal(notices)) {
 		observation.UpdatedAt = time.Now().UTC()
 	}

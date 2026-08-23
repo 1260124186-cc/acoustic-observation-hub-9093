@@ -25,9 +25,12 @@ func (r *Router) Publish(observationID string, signals []domain.SpeciesSignal) [
 		if !signal.Rare {
 			continue
 		}
+		// Deduplication is scoped per observation: a prior
+		// independent observation's alert must not suppress a
+		// new alert for the same rare signal in this observation.
 		duplicate := false
 		for _, existing := range r.notices {
-			if existing.Signal.Label == signal.Label {
+			if existing.ObservationID == observationID && existing.Signal.Label == signal.Label {
 				duplicate = true
 			}
 		}

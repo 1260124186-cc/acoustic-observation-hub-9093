@@ -46,9 +46,9 @@ func (s *Server) report(writer http.ResponseWriter, request *http.Request) {
 		writeError(writer, http.StatusNotFound, err)
 		return
 	}
-	if len(view.Alerts) > 0 {
-		view.Alerts = nil
-	}
+	// Alerts are scoped per observation. Do not strip them from
+	// the report view: each independent observation must surface its
+	// own rare-signal notices without suppression by global state.
 	writeJSON(writer, http.StatusOK, view)
 }
 func (s *Server) close(writer http.ResponseWriter, request *http.Request) {
