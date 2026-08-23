@@ -54,5 +54,5 @@ func (s *Server) close(writer http.ResponseWriter, request *http.Request) {
 		writeError(writer, http.StatusConflict, err)
 		return
 	}
-	writeJSON(writer, http.StatusOK, map[string]any{"observation": observation, "state": domain.StateReported})
+	writeJSON(writer, http.StatusOK, map[string]any{"observation": observation, "state": observation.State})
 }

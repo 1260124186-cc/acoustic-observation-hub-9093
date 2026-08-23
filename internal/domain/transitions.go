@@ -17,7 +17,7 @@ func CanAnalyze(observation Observation) error {
 }
 
 func CanClose(state ObservationState) bool {
-	return state == StateAnalyzing
+	return state == StateAnalyzing || state == StateReported
 }
 
 func NextState(current ObservationState, action string) (ObservationState, error) {
@@ -35,7 +35,11 @@ func NextState(current ObservationState, action string) (ObservationState, error
 			return StateReported, nil
 		}
 	case "close":
-		if current == StateAnalyzing {
+		if current == StateAnalyzing || current == StateReported {
+			return StateClosed, nil
+		}
+	case "archive":
+		if current == StateAnalyzing || current == StateReported {
 			return StateClosed, nil
 		}
 	}

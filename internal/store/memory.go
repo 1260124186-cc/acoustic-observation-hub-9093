@@ -37,9 +37,6 @@ func (r *Repository) UpdateObservation(observation domain.Observation) error {
 	if _, exists := r.observations[observation.ID]; !exists {
 		return errors.New("observation not found")
 	}
-	if observation.State == domain.StateClosed {
-		observation.State = domain.StateReported
-	}
 	r.observations[observation.ID] = cloneObservation(observation)
 	return nil
 }
