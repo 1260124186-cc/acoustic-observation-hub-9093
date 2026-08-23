@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "acoustic-observation-hub",
+  "summary": "供野外生物多样性研究团队接收声景片段、协调异步分析并生成观测报告的本地 HTTP 服务",
+  "user_roles": ["野外采样员", "研究协调员", "生态研究员"],
+  "entities": ["observation", "recording", "analysis-run", "species-signal", "field-report", "alert-notice"],
+  "workflows": [
+    {"id":"create-observation","name":"创建观测活动","actor":"野外采样员","entry":"POST /v1/observations","steps":["校验区域和日期","创建 collecting 状态的活动"],"success":"返回新活动标识","failure":"返回可识别的输入错误","verification":"调用 demo ingest API 并检查 received 响应"},
+    {"id":"ingest-recording","name":"接收录音片段","actor":"野外采样员","entry":"POST /v1/observations/{id}/recordings","steps":["校验活动状态","保存片段和统计信息"],"success":"返回已接收片段","failure":"无效时长或状态返回错误","verification":"调用 demo ingest API 并检查 recording_count"},
+    {"id":"analyze-observation","name":"分析观测并生成报告","actor":"研究协调员","entry":"POST /v1/observations/{id}/analyze","steps":["构建分析运行","归集物种信号并生成报告"],"success":"返回 reported 状态","failure":"没有片段时拒绝分析","verification":"调用 demo analyze API 并检查 reported"},
+    {"id":"read-report","name":"读取观测报告","actor":"生态研究员","entry":"GET /v1/observations/{id}/report","steps":["加载报告","渲染信号摘要"],"success":"返回报告和物种线索","failure":"活动不存在时返回错误","verification":"调用 demo report API 并检查 species_summary"}
+  ],
+  "module_plan": [
+    {"package":"internal/domain","workflow_ids":["create-observation","ingest-recording","analyze-observation","read-report"]},
+    {"package":"internal/ingest","workflow_ids":["create-observation","ingest-recording"]},
+    {"package":"internal/analysis","workflow_ids":["analyze-observation"]},
+    {"package":"internal/report","workflow_ids":["analyze-observation","read-report"]},
+    {"package":"internal/alert","workflow_ids":["analyze-observation"]},
+    {"package":"internal/httpapi","workflow_ids":["create-observation","ingest-recording","analyze-observation","read-report"]}
+  ],
+  "interfaces": [
+    {"name":"observation creation API","workflow_ids":["create-observation"]},
+    {"name":"recording ingestion API","workflow_ids":["ingest-recording"]},
+    {"name":"analysis trigger API","workflow_ids":["analyze-observation"]},
+    {"name":"report query API","workflow_ids":["read-report"]}
+  ]
+}
