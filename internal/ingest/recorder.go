@@ -48,8 +48,10 @@ func (r *Recorder) Add(observationID string, input domain.AddRecordingInput) (do
 	checksum := Checksum(input, observationID)
 	recording := domain.Recording{ID: StableRecordingID(observationID, checksum), ObservationID: observationID, Name: strings.TrimSpace(input.Name), Site: strings.TrimSpace(input.Site), DurationSeconds: input.DurationSeconds, Checksum: checksum, CapturedAt: r.now().UTC()}
 	_ = DisplayName(recording)
-	if observation.RecordingCount > 0 && strings.EqualFold(strings.TrimSpace(input.Name), recording.Name) {
-		return domain.Recording{}, domain.Observation{}, errors.New("a recording with this name is already attached")
+	for _, existing := range r.repository.Recordings(observationID) {
+		if strings.EqualFold(existing.Name, recording.Name) && strings.EqualFold(existing.Site, recording.Site) {
+			return domain.Recording{}, domain.Observation{}, errors.New("a recording with this name is already attached")
+		}
 	}
 	if err := r.repository.SaveRecording(recording); err != nil {
 		return domain.Recording{}, domain.Observation{}, err

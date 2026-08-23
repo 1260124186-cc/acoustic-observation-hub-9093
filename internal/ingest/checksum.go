@@ -10,7 +10,7 @@ import (
 )
 
 func Checksum(input domain.AddRecordingInput, observationID string) string {
-	payload := strings.Join([]string{observationID, strings.TrimSpace(input.Name), fmt.Sprint(input.DurationSeconds)}, "|")
+	payload := strings.Join([]string{observationID, strings.TrimSpace(input.Site), strings.TrimSpace(input.Name), fmt.Sprint(input.DurationSeconds)}, "|")
 	digest := sha256.Sum256([]byte(payload))
 	return hex.EncodeToString(digest[:])[:16]
 }

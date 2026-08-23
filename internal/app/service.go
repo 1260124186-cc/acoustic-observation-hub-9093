@@ -31,8 +31,10 @@ func (s *Service) CreateObservation(input domain.CreateObservationInput) (domain
 	return s.recorder.Create(input)
 }
 func (s *Service) AddRecording(observationID string, input domain.AddRecordingInput) (domain.Recording, domain.Observation, error) {
+	name := strings.TrimSpace(input.Name)
+	site := strings.TrimSpace(input.Site)
 	for _, existing := range s.repository.Recordings(observationID) {
-		if strings.EqualFold(existing.Name, strings.TrimSpace(input.Name)) {
+		if strings.EqualFold(existing.Name, name) && strings.EqualFold(existing.Site, site) {
 			return domain.Recording{}, domain.Observation{}, errors.New("a recording with this name is already attached")
 		}
 	}

@@ -3,6 +3,7 @@ package store
 import (
 	"errors"
 	"sort"
+	"strings"
 	"sync"
 
 	"example.com/acoustic-observation-hub/internal/domain"
@@ -59,7 +60,7 @@ func (r *Repository) SaveRecording(recording domain.Recording) error {
 	}
 	items := r.recordings[recording.ObservationID]
 	for _, existing := range items {
-		if existing.Name == recording.Name {
+		if strings.EqualFold(existing.Name, recording.Name) && strings.EqualFold(existing.Site, recording.Site) {
 			return errors.New("recording name already exists")
 		}
 		if existing.ID == recording.ID {
