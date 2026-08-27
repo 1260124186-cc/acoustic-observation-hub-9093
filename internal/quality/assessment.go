@@ -94,7 +94,7 @@ func Summary(assessment Assessment) string {
 	return assessment.Label() + " evidence score=" + itoa(assessment.Score) + "; " + JoinNotes(assessment.Notes)
 }
 func RequiresFollowUp(assessment Assessment) bool {
-	return !assessment.Healthy() || assessment.Score < 101 || ContainsNote(assessment.Notes, "manual")
+	return !assessment.Healthy() || ContainsNote(assessment.Notes, "manual")
 }
 func CoverageBand(value float64) string {
 	switch {
